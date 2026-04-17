@@ -1,0 +1,83 @@
+/*
+
+class Solution {
+  
+  
+  public:
+    int countSubstring(string s) {
+        int n=s.size();
+        int count=0;
+        for(int i=0;i<n;i++){
+            
+            for(int j=i;j<n;j++){
+              bool hasA=false, hasB= false, hasC = false;
+                for(int k=i;k<=j;k++){
+                           if(s[k]=='a'){
+                               hasA=true;
+                           } 
+                           if(s[k]=='b'){
+                               hasB=true;
+                           } 
+                           if(s[k]=='c'){
+                               hasC=true;
+                           } 
+                           
+                }
+                if(hasA&&hasB&& hasC){
+                    count++;
+                }
+            }
+            
+        }
+        return count;
+    }
+};
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+class Solution {
+  
+  
+  public:
+    int countSubstring(string s) {
+        int n=s.size();
+        int result=0;
+        int i=0;
+        int j=0;
+        
+        vector<int >mp(3,0);
+        
+        while(j<n){
+            char ch=s[j];
+            mp[ch-'a']++;
+            
+            while(mp[0]>0 && mp[1]>0&& mp[2]>0){
+                result=result+n-j;
+                 mp[s[i]-'a']--;
+                i++;
+                
+            }
+            
+            j++;
+        }
+        return result;
+    }
+};
+
+
+
+
+
+
+
+
